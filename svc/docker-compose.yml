@@ -1,0 +1,31 @@
+services:
+  app:
+    image: nextcloud:apache
+    restart: unless-stopped
+    depends_on: [redis]
+    ports: ["127.0.0.1:8081:80"]
+    volumes: ["./data/nextcloud:/var/www/html"]
+    environment:
+      MYSQL_HOST: ${DB_HOST}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_HOST_PASSWORD: ${REDIS_PASSWORD}
+      NEXTCLOUD_ADMIN_USER: ${NC_ADMIN_USER}
+      NEXTCLOUD_ADMIN_PASSWORD: ${NC_ADMIN_PASSWORD}
+      NEXTCLOUD_TRUSTED_DOMAINS: localhost 100.124.242.83 10.10.10.10
+      TRUSTED_PROXIES: 172.16.0.0/12 127.0.0.1
+      OVERWRITEPROTOCOL: https
+      OVERWRITECLIURL: https://drive.sonhoang.id.vn
+      PHP_UPLOAD_LIMIT: 4G
+  cron:
+    image: nextcloud:apache
+    restart: unless-stopped
+    depends_on: [app]
+    entrypoint: /cron.sh
+    volumes: ["./data/nextcloud:/var/www/html"]
+  redis:
+    image: redis:alpine
+    restart: unless-stopped
+    command: redis-server --requirepass ${REDIS_PASSWORD}
