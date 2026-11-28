@@ -1,0 +1,4 @@
+[mysqld]
+bind-address = 10.10.20.20
+transaction_isolation = READ-COMMITTED
+binlog_format = ROW
