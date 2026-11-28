@@ -1,0 +1,15 @@
+﻿.env
+*.env
+!.env.example
+users.csv
+passwords.txt
+tai-khoan.csv
+secrets/
+*.key
+*.pem
+*_ed25519
+id_*
+!*.pub
+*.crt
+*.sql.gz
+data/
